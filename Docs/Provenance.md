@@ -94,7 +94,51 @@ Each search showed only titles and links. Only the pages listed under
 
 ## Build room log
 
-Empty. The build room adds its sessions here: date, URL, why, what was used.
+### Session 1: reference implementation (phase 2)
+
+Session: build room (Claude Code agent), 2026-12-08, branch `reference`,
+for Polefront-Software/Maestereo-client#264. Output: `Sources/`, `Tests/`,
+`Tools/`, `Makefile`, `Package.swift`, `Docs/Spec-questions.md` and
+`Docs/Build-notes.md`.
+
+**External pages opened: none.** No web page, web search, repository or
+archive outside this repository was opened, fetched or searched. No
+LossyWAV material of any kind was looked at.
+
+#### Internal sources
+
+| Source | Why | Used |
+|---|---|---|
+| `Docs/Spec.md` version 1.0 (branch `spec`, pull request #1) | The only source for how Pare works | Everything in `Sources/CPare/` and the tests |
+| `Docs/Provenance.md`, `CLAUDE.md`, `README.md` | Rules and layout | Clean-room rules, file locations |
+| Polefront-Software/Maestereo-client#264 (issue text, read with `gh api`) | Task and acceptance criteria | The list of criteria in the pull request; the CLI and test requirements |
+
+#### Tools and general knowledge
+
+- SHA-256 was written from the public standard (FIPS 180-4) from memory;
+  its output is checked against the standard's published test vectors.
+- The cosine table generator uses Python's `decimal` module, Machin's
+  formula for π and the Taylor series for cosine (textbook mathematics).
+- The FLAC frame-header reader in `Tools/flacinfo.py` follows the FLAC
+  format (RFC 9639, the same document the spec room used); it was written
+  from general knowledge of the format, without opening the RFC again.
+- The WAV reader and writer follow the RIFF/WAVE and
+  `WAVE_FORMAT_EXTENSIBLE` layouts from general knowledge.
+- ffmpeg (already installed in the workspace, version 6.1.1) was run
+  locally to encode and decode FLAC in the tests and the bench. It is an
+  external test tool, not a dependency of Pare, and none of its code is
+  used.
+- No third-party code or library is included. Pare's only dependency is
+  the C standard library (and XCTest for the Swift tests).
+
+#### Own work
+
+- All code, tests and test signals were written in this session from the
+  spec. Where the spec did not answer a question, the default is recorded
+  with its reason in `Docs/Spec-questions.md`.
+- The bias measurement of the minimum (Spec 5.6) in
+  `Docs/Build-notes.md` was made with the reference implementation on
+  generated white noise.
 
 ## Check room log
 
