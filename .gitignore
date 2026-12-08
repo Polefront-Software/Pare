@@ -1,0 +1,7 @@
+.build/
+.swiftpm/
+*.o
+/build/
+*.wav
+*.flac
+.DS_Store
