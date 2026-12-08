@@ -5,3 +5,4 @@
 *.wav
 *.flac
 .DS_Store
+__pycache__/
